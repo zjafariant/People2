@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>از دغدغه تا اقدام، کنار هم | پلتفرم مشارکت مردمی و اتصال ظرفیت‌ها</title>
+
+  <!-- Google Fonts: Vazirmatn -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'Tahoma', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#0f2537',
+              light: '#1a3a54',
+              dark: '#091824',
+            },
+            turquoise: {
+              DEFAULT: '#0d9488',
+              light: '#14b8a6',
+              soft: '#f0fdfa',
+            },
+            saffron: {
+              DEFAULT: '#d97706',
+              light: '#f59e0b',
+              soft: '#fffbeb',
+            },
+            surface: '#f8fafc',
+          },
+          boxShadow: {
+            soft: '0 4px 24px -4px rgba(15, 37, 55, 0.08)',
+            card: '0 2px 12px -2px rgba(15, 37, 55, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base typography and smooth scrolling */
+    html, body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background-color: #f8fafc;
+      color: #0f2537;
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Subtle geometric pattern for Hero */
+    .hero-bg {
+      background-color: #0f2537;
+      background-image:
+        radial-gradient(rgba(217, 119, 6, 0.16) 1px, transparent 1px),
+        radial-gradient(rgba(13, 148, 136, 0.16) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    /* Hide scrollbar for horizontal filter bars */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Modal and Toast animations */
+    @keyframes fadeScale {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .animate-modal { animation: fadeScale 0.2s ease-out forwards; }
+
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-toast { animation: toastSlide 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-20 md:pb-0">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <button onclick="switchTab('wall')" class="flex items-center gap-2.5 text-right focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-navy text-saffron-light flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-black text-navy text-sm sm:text-base leading-tight">از دغدغه تا اقدام، کنار هم</div>
+          <div class="text-[11px] text-slate-500 font-medium">شبکه هم‌پایی مردمی و اتصال ظرفیت‌ها</div>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation Tabs -->
+      <nav class="hidden md:flex items-center gap-1" aria-label="منوی اصلی">
+        <button data-tab="wall" onclick="switchTab('wall')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold transition">دیوار دغدغه‌ها</button>
+        <button data-tab="orgs" onclick="switchTab('orgs')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold transition">مجموعه‌ها و شرکت‌ها</button>
+        <button data-tab="capacities" onclick="switchTab('capacities')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold transition">بانک ظرفیت‌ها</button>
+        <button data-tab="cores" onclick="switchTab('cores')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold transition">هسته‌های فعال و اتصالات</button>
+      </nav>
+
+      <!-- Desktop Quick CTA -->
+      <button onclick="openModal('concern-modal')" class="hidden lg:inline-flex items-center gap-1.5 bg-turquoise hover:bg-turquoise-light text-white text-xs font-extrabold px-4 py-2.5 rounded-xl transition shadow-sm">
+        <span>+ ثبت دغدغه من</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== HERO & LIVE ACTION BAR ==================== -->
+  <section class="max-w-6xl mx-auto w-full px-4 pt-5">
+    <div class="hero-bg rounded-3xl p-5 sm:p-8 text-white shadow-soft">
+      <div class="max-w-4xl">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-amber-300 text-xs font-semibold mb-3">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          بوم سفید مشارکت مردمی • بدون طرح از پیش‌تعیین‌شده
+        </span>
+        <h1 class="text-xl sm:text-3xl font-black leading-snug mb-2">
+          از دغدغه تا اقدام، <span class="text-amber-400">کنار هم</span>
+        </h1>
+        <p class="text-slate-200 text-xs sm:text-sm leading-relaxed mb-5 max-w-2xl">
+          اینجا قرار نیست از بالا به کسی طرح بدهیم؛ دغدغه واقعی خودت را بنویس، با هم‌دغدغه‌ها هم‌پا شو، یا تخصص و ظرفیتت را به مجموعه‌های مردمی و شرکت‌های اثرگذار متصل کن.
+        </p>
+
+        <!-- Prominent 3 Quick-Action Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-6">
+          <button onclick="openModal('concern-modal')" class="py-3 px-4 rounded-2xl bg-saffron hover:bg-saffron-light text-white font-extrabold text-sm transition shadow-md flex items-center justify-center gap-2">
+            <span>+ ثبت دغدغه من</span>
+          </button>
+          <button onclick="openModal('capacity-modal')" class="py-3 px-4 rounded-2xl bg-turquoise hover:bg-turquoise-light text-white font-extrabold text-sm transition shadow-md flex items-center justify-center gap-2">
+            <span>+ ثبت ظرفیت و تخصص</span>
+          </button>
+          <button onclick="openModal('org-modal')" class="py-3 px-4 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-extrabold text-sm transition flex items-center justify-center gap-2">
+            <span>+ ثبت مجموعه یا شرکت</span>
+          </button>
+        </div>
+
+        <!-- 4 Live Summary Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-4 border-t border-white/15">
+          <div class="bg-white/10 rounded-2xl p-3 text-center">
+            <div id="stat-concerns" class="text-xl sm:text-2xl font-black text-white">۰</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">دغدغه ثبت‌شده</div>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-3 text-center">
+            <div id="stat-capacities" class="text-xl sm:text-2xl font-black text-teal-300">۰</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">ظرفیت ثبت‌شده</div>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-3 text-center">
+            <div id="stat-orgs" class="text-xl sm:text-2xl font-black text-amber-300">۰</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">مجموعه و شرکت</div>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-3 text-center">
+            <div id="stat-connections" class="text-xl sm:text-2xl font-black text-emerald-300">۰</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">اتصال موفق</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CONTENT TABS ==================== -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-6">
+
+    <!-- TAB 1: LIVE CONCERNS WALL -->
+    <section id="tab-wall" class="tab-section space-y-5">
+      <div class="bg-white rounded-2xl p-4 shadow-card border border-slate-200/70 flex flex-col md:flex-row gap-3">
+        <div class="relative flex-1">
+          <input id="wall-search" type="text" oninput="renderWall()" placeholder="جستجو در متن دغدغه‌ها یا نام محله..." class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white transition" />
+          <svg class="w-5 h-5 text-slate-400 absolute right-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+          </svg>
+        </div>
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <button data-wall-filter="all" onclick="setWallFilter('all')" class="wall-chip shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition">همه</button>
+          <button data-wall-filter="recruiting" onclick="setWallFilter('recruiting')" class="wall-chip shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition">در حال جذب</button>
+          <button data-wall-filter="core" onclick="setWallFilter('core')" class="wall-chip shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition">هسته فعال</button>
+        </div>
+      </div>
+
+      <div id="concerns-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 2: ORGANIZATIONS & COMPANIES -->
+    <section id="tab-orgs" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-2xl p-4 shadow-card border border-slate-200/70 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-black text-lg text-navy">مجموعه‌ها، گروه‌های مردمی و شرکت‌ها</h2>
+            <p class="text-xs text-slate-500 mt-0.5">نیازهای واقعی مجموعه‌ها و امکاناتی که می‌توانند در اختیار هم‌پایان قرار دهند.</p>
+          </div>
+          <button onclick="openModal('org-modal')" class="shrink-0 px-4 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white text-xs font-extrabold transition">+ ثبت مجموعه یا شرکت جدید</button>
+        </div>
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1">
+          <button data-org-filter="همه" onclick="setOrgFilter('همه')" class="org-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">همه</button>
+          <button data-org-filter="گروه مردمی/جهادی" onclick="setOrgFilter('گروه مردمی/جهادی')" class="org-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">گروه مردمی/جهادی</button>
+          <button data-org-filter="شرکت و استارتاپ" onclick="setOrgFilter('شرکت و استارتاپ')" class="org-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">شرکت و استارتاپ</button>
+          <button data-org-filter="کسب‌وکار محلی" onclick="setOrgFilter('کسب‌وکار محلی')" class="org-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">کسب‌وکار محلی</button>
+          <button data-org-filter="انجمن دانشجویی" onclick="setOrgFilter('انجمن دانشجویی')" class="org-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">انجمن دانشجویی</button>
+        </div>
+      </div>
+
+      <div id="orgs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 3: CAPACITIES & GRADUATES BANK -->
+    <section id="tab-capacities" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-2xl p-4 shadow-card border border-slate-200/70 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div class="relative flex-1">
+          <input id="cap-search" type="text" oninput="renderCapacities()" placeholder="جستجو بر اساس تخصص، مهارت یا حوزه علاقه..." class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white transition" />
+          <svg class="w-5 h-5 text-slate-400 absolute right-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+          </svg>
+        </div>
+        <button onclick="openModal('capacity-modal')" class="shrink-0 px-4 py-2.5 rounded-xl bg-turquoise hover:bg-turquoise-light text-white text-xs font-extrabold transition">+ ثبت ظرفیت و تخصص من</button>
+      </div>
+
+      <div id="capacities-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TAB 4: ACTIVE CORES & CONNECTIONS -->
+    <section id="tab-cores" class="tab-section hidden space-y-8">
+      <!-- Active Concern Cores -->
+      <div class="space-y-4">
+        <div>
+          <h2 class="font-black text-lg text-navy">هسته‌های فعال حل مسئله (۵+ هم‌پا)</h2>
+          <p class="text-xs text-slate-500 mt-0.5">دغدغه‌هایی که به حد نصاب ۵ نفر رسیده‌اند و با چک‌لیست عملیاتی در مسیر اقدام‌اند.</p>
+        </div>
+        <div id="cores-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Successful Connections -->
+      <div class="space-y-4 pt-4 border-t border-slate-200">
+        <div>
+          <h2 class="font-black text-lg text-navy">اتصالات شکل‌گرفته (ظرفیت‌ها به مجموعه‌ها و شرکت‌ها)</h2>
+          <p class="text-xs text-slate-500 mt-0.5">پیوندهای موفق بین فارغ‌التحصیلان و داوطلبان با مجموعه‌های مردمی، شرکت‌ها و هسته‌ها.</p>
+        </div>
+        <div id="connections-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER WITH HIDDEN ADMIN LOCK ==================== -->
+  <footer class="mt-auto border-t border-slate-200/80 bg-white py-5 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div>پلتفرم «از دغدغه تا اقدام، کنار هم» — پلِ اتصال دغدغه‌های واقعی، ظرفیت‌های انسانی و مجموعه‌های اثرگذار</div>
+      <button onclick="openModal('admin-auth-modal')" class="inline-flex items-center gap-1.5 text-slate-400 hover:text-navy transition py-1.5 px-2.5 rounded-lg">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+        </svg>
+        <span>پنل هماهنگی و اتصال‌دهی</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,37,55,0.06)] px-1.5 py-1.5 grid grid-cols-4 gap-1" aria-label="منوی موبایل">
+    <button data-tab="wall" onclick="switchTab('wall')" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/>
+      </svg>
+      <span>دغدغه‌ها</span>
+    </button>
+    <button data-tab="orgs" onclick="switchTab('orgs')" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z"/>
+      </svg>
+      <span>مجموعه‌ها</span>
+    </button>
+    <button data-tab="capacities" onclick="switchTab('capacities')" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84"/>
+      </svg>
+      <span>ظرفیت‌ها</span>
+    </button>
+    <button data-tab="cores" onclick="switchTab('cores')" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/>
+      </svg>
+      <span>هسته‌ها</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODAL 1: REGISTER CONCERN ==================== -->
+  <div id="concern-modal" class="fixed inset-0 z-50 hidden bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl animate-modal max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-black text-lg text-navy">ثبت سریع دغدغه من</h3>
+        <button onclick="closeModal('concern-modal')" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100">✕</button>
+      </div>
+      <p class="text-xs text-slate-500 mb-4">بدون دسته‌بندی اجباری؛ گره واقعی محله یا حوزه‌ای که برایت مهم است را بنویس.</p>
+
+      <form onsubmit="handleConcernSubmit(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">متن دغدغه یا مسئله <span class="text-rose-500">*</span></label>
+          <textarea id="c-text" required rows="3" maxlength="260" placeholder="مثلاً: نبود فضای مطالعه و کلاس تقویتی رایگان برای نوجوانان محله..." class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white resize-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">محله، شهر یا حوزه <span class="text-rose-500">*</span></label>
+          <input id="c-area" type="text" required maxlength="50" placeholder="مثلاً: محله نارمک، منطقه ۴، دانشگاه..." class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-navy mb-1">نام کوچک یا کامل <span class="text-rose-500">*</span></label>
+            <input id="c-name" type="text" required maxlength="40" placeholder="مثلاً: علی" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-navy mb-1">شماره تماس <span class="text-rose-500">*</span></label>
+            <input id="c-phone" type="text" required maxlength="30" placeholder="0912..." dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white text-left" />
+          </div>
+        </div>
+        <div class="text-[11px] text-turquoise bg-turquoise-soft border border-turquoise/20 rounded-xl p-2.5 font-medium">
+          🔒 شماره شما عمومی نمایش داده نمی‌شود و فقط برای هماهنگی هم‌پایان استفاده می‌گردد.
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-saffron hover:bg-saffron-light text-white font-extrabold text-sm transition shadow-sm">
+          ثبت دغدغه روی دیوار
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: REGISTER CAPACITY ==================== -->
+  <div id="capacity-modal" class="fixed inset-0 z-50 hidden bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl animate-modal max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-black text-lg text-navy">ثبت ظرفیت و تخصص من</h3>
+        <button onclick="closeModal('capacity-modal')" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100">✕</button>
+      </div>
+      <p class="text-xs text-slate-500 mb-4">مهارت و زمان آزاد خود را ثبت کن تا به هسته‌های محلی، مجموعه‌ها یا شرکت‌های هم‌مسیر متصل شوی.</p>
+
+      <form onsubmit="handleCapacitySubmit(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">نام و نام خانوادگی <span class="text-rose-500">*</span></label>
+          <input id="cap-name" type="text" required placeholder="مثلاً: مریم کریمی" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">تخصص و مهارت‌ها <span class="text-rose-500">*</span></label>
+          <input id="cap-skills" type="text" required placeholder="مثلاً: برنامه‌نویسی، طراحی گرافیک، مشاوره تحصیلی، حقوقی..." class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-navy mb-1">زمان آزاد هفتگی</label>
+            <select id="cap-hours" class="w-full px-3 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white">
+              <option value="۲ ساعت در هفته">۲ ساعت در هفته</option>
+              <option value="۴ ساعت در هفته">۴ ساعت در هفته</option>
+              <option value="۶ ساعت و بیشتر">۶ ساعت و بیشتر</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-navy mb-1">علاقه به اتصال با</label>
+            <select id="cap-interest" class="w-full px-3 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white">
+              <option value="هسته‌های محلی">هسته‌های محلی</option>
+              <option value="مجموعه‌های مردمی">مجموعه‌های مردمی</option>
+              <option value="شرکت‌ها و کسب‌وکارها">شرکت‌ها و کسب‌وکارها</option>
+              <option value="هر سه مورد">هر سه مورد</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">شماره تماس (محرمانه) <span class="text-rose-500">*</span></label>
+          <input id="cap-phone" type="text" required placeholder="0912..." dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white text-left" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-turquoise hover:bg-turquoise-light text-white font-extrabold text-sm transition shadow-sm">
+          ثبت در بانک ظرفیت‌ها
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: REGISTER ORGANIZATION / COMPANY ==================== -->
+  <div id="org-modal" class="fixed inset-0 z-50 hidden bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl animate-modal max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-black text-lg text-navy">ثبت مجموعه، گروه یا شرکت</h3>
+        <button onclick="closeModal('org-modal')" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100">✕</button>
+      </div>
+      <p class="text-xs text-slate-500 mb-4">نیازهای تخصصی مجموعه و امکاناتی که می‌توانید در اختیار هم‌پایان بگذارید را ثبت کنید.</p>
+
+      <form onsubmit="handleOrgSubmit(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">نام مجموعه یا شرکت <span class="text-rose-500">*</span></label>
+          <input id="o-name" type="text" required placeholder="مثلاً: گروه جهادی مهربانی / استارتاپ نواندیش" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-navy mb-1">نوع مجموعه</label>
+            <select id="o-type" class="w-full px-3 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white">
+              <option value="گروه مردمی/جهادی">گروه مردمی/جهادی</option>
+              <option value="شرکت و استارتاپ">شرکت و استارتاپ</option>
+              <option value="کسب‌وکار محلی">کسب‌وکار محلی</option>
+              <option value="انجمن دانشجویی">انجمن دانشجویی</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-navy mb-1">محله / شهر <span class="text-rose-500">*</span></label>
+            <input id="o-area" type="text" required placeholder="مثلاً: تهران، نارمک" class="w-full px-3 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">نیازها و چالش‌ها (چه ظرفیت‌هایی نیاز دارید؟) <span class="text-rose-500">*</span></label>
+          <textarea id="o-needs" required rows="2" placeholder="مثلاً: طراح گرافیک، کارشناس فروش آنلاین، مشاور حقوقی..." class="w-full px-3.5 py-2 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white resize-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">امکانات و پشتیبانی قابل ارائه <span class="text-rose-500">*</span></label>
+          <textarea id="o-support" required rows="2" placeholder="مثلاً: فضای جلسه رایگان، منتورینگ فنی، تجهیزات چاپ..." class="w-full px-3.5 py-2 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white resize-none"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-navy mb-1">نام رابط <span class="text-rose-500">*</span></label>
+            <input id="o-rep" type="text" required placeholder="نام نماینده" class="w-full px-3 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-navy mb-1">شماره تماس (محرمانه) <span class="text-rose-500">*</span></label>
+            <input id="o-phone" type="text" required placeholder="0912..." dir="ltr" class="w-full px-3 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white text-left" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-navy hover:bg-navy-light text-white font-extrabold text-sm transition shadow-sm">
+          ثبت مجموعه در پلتفرم
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: JOIN CONCERN / CONNECT TO ORG ==================== -->
+  <div id="connect-modal" class="fixed inset-0 z-50 hidden bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl animate-modal">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="connect-modal-heading" class="font-black text-lg text-navy">اعلام آمادگی و همراهی</h3>
+        <button onclick="closeModal('connect-modal')" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100">✕</button>
+      </div>
+      <p id="connect-target-label" class="text-xs font-bold text-turquoise bg-turquoise-soft px-3 py-2 rounded-xl mb-4"></p>
+
+      <form onsubmit="handleConnectSubmit(event)" class="space-y-3.5">
+        <input type="hidden" id="connect-mode" />
+        <input type="hidden" id="connect-target-id" />
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">نام شما <span class="text-rose-500">*</span></label>
+          <input id="conn-name" type="text" required placeholder="نام و نام خانوادگی" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">مهارت یا نقش پیشنهادی <span class="text-rose-500">*</span></label>
+          <input id="conn-role" type="text" required placeholder="مثلاً: پیگیری میدانی، تولید محتوا، مشاوره فنی..." class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">شماره تماس (محرمانه) <span class="text-rose-500">*</span></label>
+          <input id="conn-phone" type="text" required placeholder="0912..." dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white text-left" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-turquoise hover:bg-turquoise-light text-white font-extrabold text-sm transition shadow-sm">
+          ثبت نهایی همراهی
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: ADMIN AUTH ==================== -->
+  <div id="admin-auth-modal" class="fixed inset-0 z-50 hidden bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-xs p-6 shadow-2xl animate-modal text-center">
+      <div class="w-12 h-12 rounded-2xl bg-navy text-amber-400 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+        </svg>
+      </div>
+      <h3 class="font-black text-base text-navy mb-1">پنل هماهنگی و اتصال‌دهی</h3>
+      <p class="text-xs text-slate-500 mb-4">رمز عبور پنل را وارد کنید</p>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+        <input id="admin-pass" type="password" inputmode="numeric" required placeholder="••••" class="w-full text-center tracking-widest text-lg font-bold px-4 py-2.5 rounded-xl bg-surface border border-slate-200 focus:outline-none focus:border-navy" />
+        <div class="flex gap-2">
+          <button type="button" onclick="closeModal('admin-auth-modal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">انصراف</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-navy text-white text-xs font-bold">ورود</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 6: ADMIN & MATCHMAKING PANEL ==================== -->
+  <div id="admin-panel-modal" class="fixed inset-0 z-50 hidden bg-navy/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-surface rounded-3xl w-full max-w-5xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-modal">
+      <!-- Admin Header -->
+      <div class="bg-navy text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="font-black text-base md:text-lg">پنل هماهنگی و اتصال‌دهی ظرفیت‌ها</h3>
+          <p class="text-[11px] text-slate-300">مشاهده شماره‌های محرمانه، اتصال افراد به مجموعه‌ها/هسته‌ها و خروجی اکسل</p>
+        </div>
+        <button onclick="closeModal('admin-panel-modal')" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold">بستن ✕</button>
+      </div>
+
+      <!-- Admin Sub-Tabs -->
+      <div class="bg-white border-b border-slate-200 px-4 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button data-admin-tab="match" onclick="switchAdminTab('match')" class="admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">اتصال‌دهی (Matchmaking)</button>
+        <button data-admin-tab="concerns" onclick="switchAdminTab('concerns')" class="admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">جدول دغدغه‌ها</button>
+        <button data-admin-tab="orgs" onclick="switchAdminTab('orgs')" class="admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">جدول مجموعه‌ها و شرکت‌ها</button>
+        <button data-admin-tab="capacities" onclick="switchAdminTab('capacities')" class="admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">جدول ظرفیت‌ها</button>
+      </div>
+
+      <!-- Admin Body -->
+      <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-5">
+
+        <!-- Sub-Tab: Matchmaking -->
+        <div id="admin-view-match" class="admin-view space-y-5">
+          <div class="bg-white rounded-2xl p-5 shadow-card border border-slate-200/70">
+            <h4 class="font-extrabold text-sm text-navy mb-3">ثبت اتصال جدید (فرد/ظرفیت ⟵ مجموعه، شرکت یا هسته فعال)</h4>
+            <form onsubmit="handleAdminMatch(event)" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-navy mb-1">انتخاب ظرفیت (فرد/فارغ‌التحصیل)</label>
+                <select id="match-cap-select" required class="w-full p-2.5 rounded-xl bg-surface border border-slate-200 text-xs"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-navy mb-1">انتخاب مقصد (مجموعه، شرکت یا هسته فعال)</label>
+                <select id="match-target-select" required class="w-full p-2.5 rounded-xl bg-surface border border-slate-200 text-xs"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-navy mb-1">نقش یا توضیح همکاری</label>
+                <input id="match-role-input" type="text" required placeholder="مثلاً: همراه فنی و طراحی سایت" class="w-full p-2.5 rounded-xl bg-surface border border-slate-200 text-xs" />
+              </div>
+              <div class="md:col-span-3 flex justify-end">
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-turquoise hover:bg-turquoise-light text-white text-xs font-extrabold transition shadow-sm">
+                  ثبت اتصال و به‌روزرسانی آنی
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 shadow-card border border-slate-200/70">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="font-extrabold text-sm text-navy">اتصالات ثبت‌شده</h4>
+              <button onclick="exportCSV('connections')" class="px-3 py-1.5 rounded-lg bg-saffron text-white text-xs font-bold">خروجی اکسل اتصالات</button>
+            </div>
+            <div id="admin-matches-list" class="space-y-2 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- Sub-Tab: Concerns Table -->
+        <div id="admin-view-concerns" class="admin-view hidden bg-white rounded-2xl p-4 shadow-card border border-slate-200/70 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-extrabold text-sm text-navy">فهرست دغدغه‌ها (با شماره‌های محرمانه)</h4>
+            <button onclick="exportCSV('concerns')" class="px-3.5 py-2 rounded-xl bg-saffron text-white text-xs font-bold">خروجی اکسل (CSV)</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs border-collapse min-w-[700px]">
+              <thead>
+                <tr class="bg-surface text-navy border-b border-slate-200">
+                  <th class="p-2.5 font-bold">دغدغه و محله</th>
+                  <th class="p-2.5 font-bold">ثبت‌کننده و تماس</th>
+                  <th class="p-2.5 font-bold">هم‌پایان (شماره محرمانه)</th>
+                  <th class="p-2.5 font-bold">مرحله هسته</th>
+                </tr>
+              </thead>
+              <tbody id="admin-concerns-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sub-Tab: Orgs Table -->
+        <div id="admin-view-orgs" class="admin-view hidden bg-white rounded-2xl p-4 shadow-card border border-slate-200/70 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-extrabold text-sm text-navy">فهرست مجموعه‌ها و شرکت‌ها</h4>
+            <button onclick="exportCSV('orgs')" class="px-3.5 py-2 rounded-xl bg-saffron text-white text-xs font-bold">خروجی اکسل (CSV)</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs border-collapse min-w-[700px]">
+              <thead>
+                <tr class="bg-surface text-navy border-b border-slate-200">
+                  <th class="p-2.5 font-bold">نام و نوع</th>
+                  <th class="p-2.5 font-bold">محله/شهر</th>
+                  <th class="p-2.5 font-bold">نیازها</th>
+                  <th class="p-2.5 font-bold">رابط و تماس (محرمانه)</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orgs-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sub-Tab: Capacities Table -->
+        <div id="admin-view-capacities" class="admin-view hidden bg-white rounded-2xl p-4 shadow-card border border-slate-200/70 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-extrabold text-sm text-navy">فهرست ظرفیت‌ها و فارغ‌التحصیلان</h4>
+            <button onclick="exportCSV('capacities')" class="px-3.5 py-2 rounded-xl bg-saffron text-white text-xs font-bold">خروجی اکسل (CSV)</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs border-collapse min-w-[650px]">
+              <thead>
+                <tr class="bg-surface text-navy border-b border-slate-200">
+                  <th class="p-2.5 font-bold">نام</th>
+                  <th class="p-2.5 font-bold">تخصص و مهارت</th>
+                  <th class="p-2.5 font-bold">زمان آزاد</th>
+                  <th class="p-2.5 font-bold">تمایل به همکاری</th>
+                  <th class="p-2.5 font-bold">تماس (محرمانه)</th>
+                </tr>
+              </thead>
+              <tbody id="admin-capacities-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-20 md:bottom-6 left-4 right-4 md:left-6 md:right-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // Storage key for localStorage persistence
+    const STORAGE_KEY = 'az_daghdaghe_ta_eghdam_v2';
+    const CORE_THRESHOLD = 5;
+    const STAGES = ['دقیق‌سازی مسئله', 'ریشه‌یابی', 'گام اول', 'اجرا'];
+
+    // Rich, realistic Persian sample data
+    const DEFAULT_DATA = {
+      concerns: [
+        {
+          id: 'c-1',
+          text: 'راه‌اندازی حلقه رایگان رفع اشکال و مشاوره انتخاب رشته برای نوجوانان محله در فضای مسجد',
+          area: 'محله نارمک',
+          authorFirstName: 'مهدی',
+          phone: '09123456701',
+          empathy: 24,
+          stage: 3,
+          tasks: [
+            { text: 'هماهنگی فضای ۲ ساعته پنجشنبه‌ها با هیئت امنای مسجد', done: true },
+            { text: 'شناسایی ۱۲ دانش‌آموز پایه نهم تا دوازدهم در محله', done: true },
+            { text: 'برگزاری اولین جلسه معارفه و تقسیم درس‌ها', done: false }
+          ],
+          supporters: [
+            { name: 'مهدی کریمی', role: 'هماهنگی محلی', phone: '09123456701' },
+            { name: 'زهرا حسینی', role: 'تدریس ریاضی', phone: '09123456702' },
+            { name: 'امیرحسین رضایی', role: 'مشاوره برنامه‌ریزی', phone: '09123456703' },
+            { name: 'فاطمه نوری', role: 'تدریس زبان', phone: '09123456704' },
+            { name: 'علی جلالی', role: 'اطلاع‌رسانی محلی', phone: '09123456705' }
+          ]
+        },
+        {
+          id: 'c-2',
+          text: 'عکاسی محصول و کمک به فروش آنلاین برای ۵ کسب‌وکار خانگی بانوان سرپرست خانوار در منطقه',
+          area: 'منطقه ۴ تهران',
+          authorFirstName: 'نرگس',
+          phone: '09198765401',
+          empathy: 18,
+          stage: 1,
+          tasks: [
+            { text: 'شناسایی ۵ تولیدکننده خانگی در محله', done: false },
+            { text: 'عکاسی با موبایل و راه‌اندازی صفحه معرفی', done: false }
+          ],
+          supporters: [
+            { name: 'نرگس موسوی', role: 'ارتباط با بانوان', phone: '09198765401' },
+            { name: 'حسین احمدی', role: 'عکاسی با موبایل', phone: '09198765402' },
+            { name: 'مریم شریفی', role: 'مدیریت پیج و کانال', phone: '09198765403' },
+            { name: 'سجاد اکبری', role: 'طراحی کاتالوگ', phone: '09198765404' }
+          ]
+        },
+        {
+          id: 'c-3',
+          text: 'نقشه‌برداری نقاط تاریک و ناامن پیاده‌روهای اطراف مدرسه و پیگیری رسمی از طریق سامانه ۱۳۷',
+          area: 'محله پیروزی',
+          authorFirstName: 'محمدرضا',
+          phone: '09351122301',
+          empathy: 13,
+          stage: 1,
+          tasks: [
+            { text: 'پیمایش شبانه و ثبت موقعیت ۵ نقطه تاریک', done: false }
+          ],
+          supporters: [
+            { name: 'محمدرضا تقوی', role: 'پیمایش میدانی', phone: '09351122301' },
+            { name: 'پویا مرادی', role: 'مستندسازی و گزارش', phone: '09351122302' },
+            { name: 'ریحانه صالحی', role: 'پیگیری اداری ۱۳۷', phone: '09351122303' }
+          ]
+        }
+      ],
+      orgs: [
+        {
+          id: 'o-1',
+          name: 'گروه مردمی همسایه‌یار شرق',
+          type: 'گروه مردمی/جهادی',
+          area: 'تهران، نارمک',
+          needs: 'نیازمند ۲ نفر همراه رسانه‌ای (عکاسی و گزارش کوتاه) و ۱ نفر مشاور حقوقی برای پرونده‌های حمایتی',
+          support: 'در اختیار گذاشتن سالن جلسات ۱۰ نفره در روزهای فرد + شبکه ارتباطی با معتمدین محله',
+          repName: 'حاج آقا قاسمی',
+          phone: '09121112233'
+        },
+        {
+          id: 'o-2',
+          name: 'استارتاپ فناوری نواندیش',
+          type: 'شرکت و استارتاپ',
+          area: 'تهران / آنلاین',
+          needs: 'نیازمند دانشجویان علاقه‌مند به تحلیل داده و پشتیبانی محتوای آموزشی برای پروژه مسئولیت اجتماعی',
+          support: 'ارائه فضای کار اشتراکی رایگان برای هسته‌های فعال + منتورینگ فنی و کسب‌وکاری (۲ ساعت در هفته)',
+          repName: 'مهندس سهیل راد',
+          phone: '09124445566'
+        },
+        {
+          id: 'o-3',
+          name: 'کارگاه خیاطی و صنایع دستی بانوان مهر',
+          type: 'کسب‌وکار محلی',
+          area: 'محله تهرانپارس',
+          needs: 'کمک به طراحی بسته بندی ساده، عکاسی محصول و راه‌اندازی فروش در باسلام و پیام‌رسان‌ها',
+          support: 'آموزش رایگان خیاطی پایه به ۲ نوجوان معرفی‌شده از سوی هسته‌های محلی',
+          repName: 'خانم طاهری',
+          phone: '09192223344'
+        },
+        {
+          id: 'o-4',
+          name: 'انجمن علمی مهندسی صنایع و مدیریت',
+          type: 'انجمن دانشجویی',
+          area: 'دانشگاه علم و صنعت',
+          needs: 'اتصال به مسائل واقعی محله‌ها برای تعریف پروژه‌های کاربردی دانشجویی',
+          support: 'تأمین تیم‌های ۳ نفره دانشجویی برای عارضه‌یابی و بهبود فرآیند کسب‌وکارهای خرد محلی',
+          repName: 'امیرعلی کاظمی',
+          phone: '09365556677'
+        }
+      ],
+      capacities: [
+        {
+          id: 'cap-1',
+          name: 'سارا محمدی',
+          skills: 'مشاوره آموزشی، برنامه‌ریزی درسی، تدریس ریاضی',
+          hours: '۴ ساعت در هفته',
+          interest: 'هسته‌های محلی',
+          phone: '09120001122'
+        },
+        {
+          id: 'cap-2',
+          name: 'رضا شجاعی',
+          skills: 'مدیریت پروژه، دیجیتال مارکتینگ، فروش آنلاین',
+          hours: '۴ ساعت در هفته',
+          interest: 'شرکت‌ها و کسب‌وکارها',
+          phone: '09120003344'
+        },
+        {
+          id: 'cap-3',
+          name: 'فاطمه قاسمی',
+          skills: 'طراحی گرافیک، تولید محتوا، عکاسی با موبایل',
+          hours: '۲ ساعت در هفته',
+          interest: 'مجموعه‌های مردمی',
+          phone: '09120005566'
+        },
+        {
+          id: 'cap-4',
+          name: 'حسین رضوان',
+          skills: 'وکیل و مشاور حقوقی، پیگیری اداری و شهری',
+          hours: '۲ ساعت در هفته',
+          interest: 'هر سه مورد',
+          phone: '09120007788'
+        }
+      ],
+      connections: [
+        {
+          id: 'conn-1',
+          capacityId: 'cap-2',
+          capacityName: 'رضا شجاعی',
+          targetType: 'org',
+          targetId: 'o-3',
+          targetName: 'کارگاه خیاطی و صنایع دستی بانوان مهر',
+          role: 'همراه راه‌اندازی فروش آنلاین در باسلام'
+        },
+        {
+          id: 'conn-2',
+          capacityId: 'cap-3',
+          capacityName: 'فاطمه قاسمی',
+          targetType: 'org',
+          targetId: 'o-1',
+          targetName: 'گروه مردمی همسایه‌یار شرق',
+          role: 'همراه رسانه‌ای و تولید گزارش تصویری'
+        },
+        {
+          id: 'conn-3',
+          capacityId: 'cap-1',
+          capacityName: 'سارا محمدی',
+          targetType: 'core',
+          targetId: 'c-1',
+          targetName: 'راه‌اندازی حلقه رایگان رفع اشکال و مشاوره...',
+          role: 'همراه تخصصی و برنامه‌ریزی آموزشی'
+        }
+      ]
+    };
+
+    // Runtime UI state
+    let appData = loadData();
+    let activeTab = 'wall';
+    let wallFilter = 'all';
+    let orgFilter = 'همه';
+    let activeAdminTab = 'match';
+    let empathizedIds = new Set();
+
+    // Load data from localStorage or seed defaults
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {
+        console.error('localStorage read error:', e);
+      }
+      saveData(DEFAULT_DATA);
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    // Save data to localStorage
+    function saveData(dataObj) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(dataObj || appData));
+      } catch (e) {
+        console.error('localStorage write error:', e);
+      }
+    }
+
+    // Convert digits to Persian
+    function toFa(num) {
+      return String(num).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    // Escape HTML to prevent XSS
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Show toast notification
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const style = type === 'error'
+        ? 'bg-rose-700 text-white border-r-4 border-rose-300'
+        : type === 'celebrate'
+        ? 'bg-emerald-700 text-white border-r-4 border-amber-300'
+        : 'bg-navy text-white border-r-4 border-amber-400';
+
+      el.className = `pointer-events-auto animate-toast ${style} px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-bold max-w-md`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s';
+        setTimeout(() => el.remove(), 300);
+      }, 3400);
+    }
+
+    // Modal helpers
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // Main Tab Switcher
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.className = btn.dataset.tab === tab
+          ? 'nav-btn px-3.5 py-2 rounded-xl text-sm font-bold transition bg-navy text-white shadow-sm'
+          : 'nav-btn px-3.5 py-2 rounded-xl text-sm font-bold transition text-slate-600 hover:bg-slate-100 hover:text-navy';
+      });
+
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        btn.className = btn.dataset.tab === tab
+          ? 'mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition text-turquoise bg-turquoise-soft'
+          : 'mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition text-slate-500';
+      });
+    }
+
+    // Filter handlers
+    function setWallFilter(filter) {
+      wallFilter = filter;
+      document.querySelectorAll('.wall-chip').forEach(c => {
+        c.className = c.dataset.wallFilter === filter
+          ? 'wall-chip shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition bg-navy text-white'
+          : 'wall-chip shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition bg-surface text-slate-600 hover:bg-slate-200';
+      });
+      renderWall();
+    }
+
+    function setOrgFilter(filter) {
+      orgFilter = filter;
+      document.querySelectorAll('.org-chip').forEach(c => {
+        c.className = c.dataset.orgFilter === filter
+          ? 'org-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition bg-navy text-white'
+          : 'org-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition bg-surface text-slate-600 hover:bg-slate-200';
+      });
+      renderOrgs();
+    }
+
+    // Master Render
+    function renderAll() {
+      renderStats();
+      renderWall();
+      renderOrgs();
+      renderCapacities();
+      renderCoresAndConnections();
+      if (!document.getElementById('admin-panel-modal').classList.contains('hidden')) {
+        renderAdminAll();
+      }
+    }
+
+    // Render Hero Live Stats
+    function renderStats() {
+      document.getElementById('stat-concerns').textContent = toFa(appData.concerns.length);
+      document.getElementById('stat-capacities').textContent = toFa(appData.capacities.length);
+      document.getElementById('stat-orgs').textContent = toFa(appData.orgs.length);
+      document.getElementById('stat-connections').textContent = toFa(appData.connections.length);
+    }
+
+    // Render Tab 1: Live Concerns Wall
+    function renderWall() {
+      const grid = document.getElementById('concerns-grid');
+      const q = (document.getElementById('wall-search')?.value || '').trim().toLowerCase();
+
+      const items = appData.concerns.filter(c => {
+        const isCore = c.supporters.length >= CORE_THRESHOLD;
+        if (wallFilter === 'recruiting' && isCore) return false;
+        if (wallFilter === 'core' && !isCore) return false;
+        if (q && !(`${c.text} ${c.area}`).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-8 text-center text-sm text-slate-500 border border-slate-200/70">دغدغه‌ای با این مشخصات پیدا نشد.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(c => {
+        const count = c.supporters.length;
+        const isCore = count >= CORE_THRESHOLD;
+        const pct = Math.min(100, Math.round((count / CORE_THRESHOLD) * 100));
+        const activeEmp = empathizedIds.has(c.id);
+
+        return `
+          <article class="bg-white rounded-3xl p-5 shadow-card border ${isCore ? 'border-emerald-200' : 'border-slate-200/70'} flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-surface text-navy text-[11px] font-bold">📍 ${esc(c.area)}</span>
+                ${isCore
+                  ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">✓ هسته فعال</span>`
+                  : `<span class="px-2.5 py-1 rounded-lg bg-saffron-soft text-amber-800 text-[11px] font-bold">در حال جذب هم‌پا</span>`
+                }
+              </div>
+
+              <p class="text-sm sm:text-base font-bold text-navy leading-relaxed">${esc(c.text)}</p>
+              <div class="text-[11px] text-slate-500">ثبت‌شده توسط: <strong class="text-navy">${esc(c.authorFirstName)}</strong></div>
+
+              <!-- 5-person threshold bar -->
+              <div class="bg-surface rounded-2xl p-3">
+                <div class="flex justify-between text-[11px] font-bold mb-1.5">
+                  <span class="text-navy">هم‌پایان: ${toFa(count)} از ۵ نفر</span>
+                  <span class="${isCore ? 'text-emerald-700' : 'text-turquoise'}">${toFa(pct)}٪</span>
+                </div>
+                <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full transition-all duration-500 ${isCore ? 'bg-emerald-500' : 'bg-turquoise'}" style="width:${pct}%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="handleEmpathy('${c.id}')" class="py-2.5 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-center gap-1.5 ${activeEmp ? 'bg-saffron-soft border-saffron text-amber-900' : 'bg-white border-slate-200 text-slate-600 hover:bg-surface'}">
+                <span>✋ دغدغه من هم هست</span>
+                <span class="px-1.5 py-0.5 rounded-md bg-slate-100 text-navy">${toFa(c.empathy)}</span>
+              </button>
+              <button onclick="openConnectModal('concern', '${c.id}')" class="py-2.5 px-3 rounded-xl bg-navy hover:bg-navy-light text-white text-xs font-extrabold transition">
+                ⚡ پای کارِ حلش هستم
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Render Tab 2: Organizations & Companies
+    function renderOrgs() {
+      const grid = document.getElementById('orgs-grid');
+      const items = appData.orgs.filter(o => orgFilter === 'همه' || o.type === orgFilter);
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-8 text-center text-sm text-slate-500 border border-slate-200/70">مجموعه‌ای در این دسته ثبت نشده است.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(o => {
+        const linked = appData.connections.filter(conn => conn.targetType === 'org' && conn.targetId === o.id);
+        return `
+          <article class="bg-white rounded-3xl p-5 shadow-card border border-slate-200/70 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-lg bg-turquoise-soft text-turquoise text-[11px] font-bold mb-1.5">${esc(o.type)}</span>
+                  <h3 class="font-black text-base text-navy">${esc(o.name)}</h3>
+                </div>
+                <span class="shrink-0 text-[11px] font-bold text-slate-500">📍 ${esc(o.area)}</span>
+              </div>
+
+              <div class="bg-saffron-soft/70 border border-amber-200/60 rounded-2xl p-3">
+                <div class="text-[11px] font-extrabold text-amber-900 mb-1">نیازها و چالش‌ها:</div>
+                <p class="text-xs text-slate-700 leading-relaxed">${esc(o.needs)}</p>
+              </div>
+
+              <div class="bg-turquoise-soft/70 border border-teal-200/60 rounded-2xl p-3">
+                <div class="text-[11px] font-extrabold text-teal-900 mb-1">امکانات و پشتیبانی قابل ارائه:</div>
+                <p class="text-xs text-slate-700 leading-relaxed">${esc(o.support)}</p>
+              </div>
+
+              <div>
+                <div class="text-[11px] font-bold text-slate-500 mb-1.5">همراهان متصل‌شده (${toFa(linked.length)}):</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${linked.length
+                    ? linked.map(l => `<span class="px-2.5 py-1 rounded-lg bg-surface border border-slate-200 text-[11px] font-bold text-navy">🤝 ${esc(l.capacityName)} — <span class="text-slate-500 font-normal">${esc(l.role)}</span></span>`).join('')
+                    : `<span class="text-[11px] text-slate-400">هنوز ظرفیتی متصل نشده است.</span>`
+                  }
+                </div>
+              </div>
+            </div>
+
+            <button onclick="openConnectModal('org', '${o.id}')" class="w-full py-2.5 px-4 rounded-xl bg-navy hover:bg-navy-light text-white text-xs font-extrabold transition">
+              🤝 اعلام آمادگی برای همکاری با این مجموعه
+            </button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Render Tab 3: Capacities Bank
+    function renderCapacities() {
+      const grid = document.getElementById('capacities-grid');
+      const q = (document.getElementById('cap-search')?.value || '').trim().toLowerCase();
+
+      const items = appData.capacities.filter(cap => {
+        if (!q) return true;
+        return (`${cap.name} ${cap.skills} ${cap.interest}`).toLowerCase().includes(q);
+      });
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-8 text-center text-sm text-slate-500 border border-slate-200/70">ظرفیتی با این مشخصات پیدا نشد.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(cap => {
+        const linked = appData.connections.filter(conn => conn.capacityId === cap.id);
+        return `
+          <div class="bg-white rounded-3xl p-5 shadow-card border border-slate-200/70 flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-navy text-amber-400 flex items-center justify-center font-black text-base shrink-0">
+                  ${esc(cap.name.trim().charAt(0))}
+                </div>
+                <div>
+                  <h3 class="font-extrabold text-sm text-navy">${esc(cap.name)}</h3>
+                  <div class="text-[11px] text-slate-500">⏱ ${esc(cap.hours)} • علاقه: ${esc(cap.interest)}</div>
+                </div>
+              </div>
+              <p class="text-xs text-slate-700 bg-surface p-3 rounded-xl leading-relaxed font-medium">${esc(cap.skills)}</p>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100">
+              <div class="text-[11px] font-bold text-slate-500 mb-1.5">اتصالات فعال:</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${linked.length
+                  ? linked.map(l => `<span class="px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">✓ ${esc(l.targetName)}</span>`).join('')
+                  : `<span class="text-[11px] text-slate-400">آماده اتصال به هسته یا مجموعه</span>`
+                }
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Render Tab 4: Active Cores & Connections
+    function renderCoresAndConnections() {
+      const coresGrid = document.getElementById('cores-grid');
+      const activeCores = appData.concerns.filter(c => c.supporters.length >= CORE_THRESHOLD);
+
+      if (!activeCores.length) {
+        coresGrid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-8 text-center text-sm text-slate-500 border border-slate-200/70">هنوز دغدغه‌ای به حد نصاب ۵ هم‌پا نرسیده است.</div>`;
+      } else {
+        coresGrid.innerHTML = activeCores.map(c => {
+          const stage = c.stage || 1;
+          return `
+            <div class="bg-white rounded-3xl p-5 shadow-card border border-emerald-200 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">هسته فعال • ${toFa(c.supporters.length)} هم‌پا</span>
+                <span class="text-[11px] font-bold text-slate-500">📍 ${esc(c.area)}</span>
+              </div>
+              <h3 class="font-extrabold text-sm sm:text-base text-navy leading-snug">${esc(c.text)}</h3>
+
+              <!-- 4-step progress -->
+              <div class="grid grid-cols-4 gap-1.5">
+                ${STAGES.map((st, idx) => {
+                  const done = (idx + 1) <= stage;
+                  return `
+                    <div class="space-y-1">
+                      <div class="h-1.5 rounded-full ${done ? 'bg-turquoise' : 'bg-slate-200'}"></div>
+                      <div class="text-[10px] ${done ? 'text-navy font-bold' : 'text-slate-400'}">${st}</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Interactive Checklist -->
+              <div class="space-y-1.5 pt-2 border-t border-slate-100">
+                <div class="text-[11px] font-extrabold text-navy mb-1">چک‌لیست اقدام هسته:</div>
+                ${(c.tasks || []).map((t, i) => `
+                  <label class="flex items-center gap-2 p-2 rounded-xl bg-surface cursor-pointer text-xs">
+                    <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleCoreTask('${c.id}', ${i})" class="w-4 h-4 accent-turquoise rounded" />
+                    <span class="${t.done ? 'line-through text-slate-400' : 'text-navy font-medium'}">${esc(t.text)}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Render Successful Connections
+      const connGrid = document.getElementById('connections-grid');
+      if (!appData.connections.length) {
+        connGrid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-8 text-center text-sm text-slate-500">هنوز اتصالی ثبت نشده است.</div>`;
+      } else {
+        connGrid.innerHTML = appData.connections.map(conn => `
+          <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-200/70 space-y-2.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="px-2.5 py-0.5 rounded-lg ${conn.targetType === 'org' ? 'bg-saffron-soft text-amber-800' : 'bg-emerald-50 text-emerald-800'} font-bold">
+                ${conn.targetType === 'org' ? 'اتصال به مجموعه/شرکت' : 'اتصال به هسته فعال'}
+              </span>
+            </div>
+            <div class="text-sm font-black text-navy">${esc(conn.capacityName)}</div>
+            <div class="text-xs text-turquoise font-bold">⟵ ${esc(conn.targetName)}</div>
+            <div class="text-xs text-slate-600 bg-surface p-2.5 rounded-xl">نقش همکاری: ${esc(conn.role)}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // ==================== USER INTERACTIONS ====================
+
+    function handleConcernSubmit(e) {
+      e.preventDefault();
+      const text = document.getElementById('c-text').value.trim();
+      const area = document.getElementById('c-area').value.trim();
+      const name = document.getElementById('c-name').value.trim();
+      const phone = document.getElementById('c-phone').value.trim();
+      const firstName = name.split(' ')[0] || name;
+
+      appData.concerns.unshift({
+        id: 'c-' + Date.now(),
+        text,
+        area,
+        authorFirstName: firstName,
+        phone,
+        empathy: 1,
+        stage: 1,
+        tasks: [{ text: 'برگزاری اولین گپ ۳۰ دقیقه‌ای برای دقیق‌سازی مسئله', done: false }],
+        supporters: [{ name, role: 'پیشنهاددهنده دغدغه', phone }]
+      });
+
+      saveData();
+      renderAll();
+      e.target.reset();
+      closeModal('concern-modal');
+      switchTab('wall');
+      showToast('دغدغه شما با موفقیت روی دیوار ثبت شد!');
+    }
+
+    function handleCapacitySubmit(e) {
+      e.preventDefault();
+      appData.capacities.unshift({
+        id: 'cap-' + Date.now(),
+        name: document.getElementById('cap-name').value.trim(),
+        skills: document.getElementById('cap-skills').value.trim(),
+        hours: document.getElementById('cap-hours').value,
+        interest: document.getElementById('cap-interest').value,
+        phone: document.getElementById('cap-phone').value.trim()
+      });
+
+      saveData();
+      renderAll();
+      e.target.reset();
+      closeModal('capacity-modal');
+      switchTab('capacities');
+      showToast('ظرفیت و تخصص شما در بانک ثبت شد!');
+    }
+
+    function handleOrgSubmit(e) {
+      e.preventDefault();
+      appData.orgs.unshift({
+        id: 'o-' + Date.now(),
+        name: document.getElementById('o-name').value.trim(),
+        type: document.getElementById('o-type').value,
+        area: document.getElementById('o-area').value.trim(),
+        needs: document.getElementById('o-needs').value.trim(),
+        support: document.getElementById('o-support').value.trim(),
+        repName: document.getElementById('o-rep').value.trim(),
+        phone: document.getElementById('o-phone').value.trim()
+      });
+
+      saveData();
+      renderAll();
+      e.target.reset();
+      closeModal('org-modal');
+      switchTab('orgs');
+      showToast('مجموعه شما با موفقیت ثبت شد!');
+    }
+
+    function handleEmpathy(id) {
+      if (empathizedIds.has(id)) {
+        showToast('همدلی شما قبلاً ثبت شده است.');
+        return;
+      }
+      const item = appData.concerns.find(c => c.id === id);
+      if (!item) return;
+      empathizedIds.add(id);
+      item.empathy += 1;
+      saveData();
+      renderAll();
+      showToast('همدلی شما ثبت شد!');
+    }
+
+    function openConnectModal(mode, targetId) {
+      document.getElementById('connect-mode').value = mode;
+      document.getElementById('connect-target-id').value = targetId;
+
+      if (mode === 'concern') {
+        const c = appData.concerns.find(x => x.id === targetId);
+        document.getElementById('connect-modal-heading').textContent = 'هم‌پایی برای حل این دغدغه';
+        document.getElementById('connect-target-label').textContent = c ? c.text : '';
+      } else {
+        const o = appData.orgs.find(x => x.id === targetId);
+        document.getElementById('connect-modal-heading').textContent = 'همکاری با مجموعه / شرکت';
+        document.getElementById('connect-target-label').textContent = o ? o.name : '';
+      }
+      openModal('connect-modal');
+    }
+
+    function handleConnectSubmit(e) {
+      e.preventDefault();
+      const mode = document.getElementById('connect-mode').value;
+      const targetId = document.getElementById('connect-target-id').value;
+      const name = document.getElementById('conn-name').value.trim();
+      const role = document.getElementById('conn-role').value.trim();
+      const phone = document.getElementById('conn-phone').value.trim();
+
+      if (mode === 'concern') {
+        const c = appData.concerns.find(x => x.id === targetId);
+        if (!c) return;
+        const prev = c.supporters.length;
+        c.supporters.push({ name, role, phone });
+        if (prev < CORE_THRESHOLD && c.supporters.length >= CORE_THRESHOLD) {
+          showToast('تبریک! با همراهی شما این دغدغه به ۵ نفر رسید و هسته فعال متولد شد 🎉', 'celebrate');
+        } else {
+          showToast('نام شما به عنوان هم‌پای این دغدغه ثبت شد!');
+        }
+      } else {
+        const o = appData.orgs.find(x => x.id === targetId);
+        if (!o) return;
+        // Also ensure person is recorded in capacities & connections
+        const capId = 'cap-' + Date.now();
+        appData.capacities.unshift({ id: capId, name, skills: role, hours: '۲ ساعت در هفته', interest: 'مجموعه‌های مردمی', phone });
+        appData.connections.unshift({
+          id: 'conn-' + Date.now(),
+          capacityId: capId,
+          capacityName: name,
+          targetType: 'org',
+          targetId: o.id,
+          targetName: o.name,
+          role
+        });
+        showToast(`درخواست همکاری شما با «${o.name}» ثبت و متصل شد!`);
+      }
+
+      saveData();
+      renderAll();
+      e.target.reset();
+      closeModal('connect-modal');
+    }
+
+    function toggleCoreTask(concernId, idx) {
+      const c = appData.concerns.find(x => x.id === concernId);
+      if (!c || !c.tasks[idx]) return;
+      c.tasks[idx].done = !c.tasks[idx].done;
+      saveData();
+      renderAll();
+    }
+
+    // ==================== ADMIN & MATCHMAKING ====================
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById('admin-pass').value.trim();
+      if (pass === '1404') {
+        closeModal('admin-auth-modal');
+        document.getElementById('admin-pass').value = '';
+        switchAdminTab('match');
+        renderAdminAll();
+        openModal('admin-panel-modal');
+        showToast('وارد پنل هماهنگی و اتصال‌دهی شدید.');
+      } else {
+        showToast('رمز عبور اشتباه است.', 'error');
+      }
+    }
+
+    function switchAdminTab(tab) {
+      activeAdminTab = tab;
+      document.querySelectorAll('.admin-view').forEach(v => v.classList.add('hidden'));
+      document.getElementById(`admin-view-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.admin-tab-btn').forEach(b => {
+        b.className = b.dataset.adminTab === tab
+          ? 'admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition bg-navy text-white'
+          : 'admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition bg-surface text-slate-600 hover:bg-slate-200';
+      });
+    }
+
+    function renderAdminAll() {
+      // Populate Matchmaking dropdowns
+      const capSel = document.getElementById('match-cap-select');
+      capSel.innerHTML = appData.capacities.map(c =>
+        `<option value="${c.id}">${esc(c.name)} — ${esc(c.skills)}</option>`
+      ).join('');
+
+      const targetSel = document.getElementById('match-target-select');
+      const orgOpts = appData.orgs.map(o => `<option value="org|${o.id}">[مجموعه/شرکت] ${esc(o.name)}</option>`).join('');
+      const coreOpts = appData.concerns
+        .filter(c => c.supporters.length >= CORE_THRESHOLD)
+        .map(c => `<option value="core|${c.id}">[هسته فعال] ${esc(c.text.slice(0, 45))}...</option>`).join('');
+      targetSel.innerHTML = orgOpts + coreOpts;
+
+      // Render connections list in admin
+      document.getElementById('admin-matches-list').innerHTML = appData.connections.map(conn => `
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-surface border border-slate-200/70">
+          <div>
+            <strong class="text-navy">${esc(conn.capacityName)}</strong>
+            <span class="text-turquoise font-bold mx-1">⟵</span>
+            <strong class="text-navy">${esc(conn.targetName)}</strong>
+            <span class="text-slate-500 mr-2">(${esc(conn.role)})</span>
+          </div>
+          <button onclick="deleteConnection('${conn.id}')" class="text-rose-600 hover:underline font-bold">حذف</button>
+        </div>
+      `).join('') || '<p class="text-slate-400">اتصالی ثبت نشده است.</p>';
+
+      // Render Concerns Table
+      document.getElementById('admin-concerns-tbody').innerHTML = appData.concerns.map(c => `
+        <tr>
+          <td class="p-2.5"><div class="font-bold text-navy">${esc(c.text)}</div><div class="text-slate-500">${esc(c.area)}</div></td>
+          <td class="p-2.5"><div>${esc(c.authorFirstName)}</div><div class="text-turquoise font-bold" dir="ltr">${esc(c.phone)}</div></td>
+          <td class="p-2.5">${c.supporters.map(s => `<div>${esc(s.name)} <span class="text-slate-400" dir="ltr">(${esc(s.phone)})</span></div>`).join('')}</td>
+          <td class="p-2.5">
+            <select onchange="updateConcernStage('${c.id}', Number(this.value))" class="p-1.5 rounded-lg bg-surface border border-slate-200 text-xs">
+              ${STAGES.map((st, idx) => `<option value="${idx + 1}" ${(c.stage || 1) === idx + 1 ? 'selected' : ''}>${idx + 1}. ${st}</option>`).join('')}
+            </select>
+          </td>
+        </tr>
+      `).join('');
+
+      // Render Orgs Table
+      document.getElementById('admin-orgs-tbody').innerHTML = appData.orgs.map(o => `
+        <tr>
+          <td class="p-2.5"><div class="font-bold text-navy">${esc(o.name)}</div><div class="text-turquoise">${esc(o.type)}</div></td>
+          <td class="p-2.5">${esc(o.area)}</td>
+          <td class="p-2.5">${esc(o.needs)}</td>
+          <td class="p-2.5"><div>${esc(o.repName)}</div><div class="text-turquoise font-bold" dir="ltr">${esc(o.phone)}</div></td>
+        </tr>
+      `).join('');
+
+      // Render Capacities Table
+      document.getElementById('admin-capacities-tbody').innerHTML = appData.capacities.map(c => `
+        <tr>
+          <td class="p-2.5 font-bold text-navy">${esc(c.name)}</td>
+          <td class="p-2.5">${esc(c.skills)}</td>
+          <td class="p-2.5">${esc(c.hours)}</td>
+          <td class="p-2.5">${esc(c.interest)}</td>
+          <td class="p-2.5 text-turquoise font-bold" dir="ltr">${esc(c.phone)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function handleAdminMatch(e) {
+      e.preventDefault();
+      const capId = document.getElementById('match-cap-select').value;
+      const [targetType, targetId] = document.getElementById('match-target-select').value.split('|');
+      const role = document.getElementById('match-role-input').value.trim();
+
+      const cap = appData.capacities.find(x => x.id === capId);
+      let targetName = '';
+      if (targetType === 'org') {
+        const o = appData.orgs.find(x => x.id === targetId);
+        targetName = o ? o.name : '';
+      } else {
+        const c = appData.concerns.find(x => x.id === targetId);
+        targetName = c ? c.text.slice(0, 50) + '...' : '';
+      }
+
+      if (!cap || !targetName) return;
+
+      appData.connections.unshift({
+        id: 'conn-' + Date.now(),
+        capacityId: cap.id,
+        capacityName: cap.name,
+        targetType,
+        targetId,
+        targetName,
+        role
+      });
+
+      saveData();
+      renderAll();
+      document.getElementById('match-role-input').value = '';
+      showToast('اتصال جدید با موفقیت ثبت شد!');
+    }
+
+    function deleteConnection(id) {
+      appData.connections = appData.connections.filter(c => c.id !== id);
+      saveData();
+      renderAll();
+      showToast('اتصال حذف شد.');
+    }
+
+    function updateConcernStage(id, stageNum) {
+      const c = appData.concerns.find(x => x.id === id);
+      if (!c) return;
+      c.stage = stageNum;
+      saveData();
+      renderAll();
+      showToast('مرحله هسته به‌روزرسانی شد.');
+    }
+
+    // Export CSV with UTF-8 BOM for clean Persian rendering in Excel
+    function exportCSV(type) {
+      let headers = [];
+      let rows = [];
+
+      if (type === 'concerns') {
+        headers = ['متن دغدغه', 'محله/حوزه', 'ثبت‌کننده', 'تماس', 'تعداد هم‌پا', 'لیست هم‌پایان و تماس', 'مرحله'];
+        rows = appData.concerns.map(c => [
+          c.text, c.area, c.authorFirstName, c.phone, c.supporters.length,
+          c.supporters.map(s => `${s.name} (${s.phone})`).join(' | '),
+          STAGES[(c.stage || 1) - 1]
+        ]);
+      } else if (type === 'orgs') {
+        headers = ['نام مجموعه', 'نوع', 'محله/شهر', 'نیازها', 'امکانات قابل ارائه', 'نام رابط', 'تماس'];
+        rows = appData.orgs.map(o => [o.name, o.type, o.area, o.needs, o.support, o.repName, o.phone]);
+      } else if (type === 'capacities') {
+        headers = ['نام', 'تخصص و مهارت', 'زمان آزاد', 'تمایل به همکاری', 'تماس'];
+        rows = appData.capacities.map(c => [c.name, c.skills, c.hours, c.interest, c.phone]);
+      } else {
+        headers = ['نام ظرفیت', 'نوع مقصد', 'نام مجموعه/هسته', 'نقش همکاری'];
+        rows = appData.connections.map(c => [c.capacityName, c.targetType === 'org' ? 'مجموعه/شرکت' : 'هسته فعال', c.targetName, c.role]);
+      }
+
+      const csv = '\uFEFF' + [headers, ...rows]
+        .map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `export-${type}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('فایل اکسل (CSV) دانلود شد.');
+    }
+
+    // Boot app
+    window.onload = function() {
+      switchTab('wall');
+      setWallFilter('all');
+      setOrgFilter('همه');
+      renderAll();
+    };
+  </script>
+</body>
+</html>
